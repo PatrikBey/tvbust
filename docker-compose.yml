@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  tvbust-validation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    volumes:
+      - ./output:/workspace/output
+    entrypoint: ["/bin/bash", "/workspace/validation/run_all.sh"]
